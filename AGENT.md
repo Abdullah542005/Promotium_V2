@@ -80,15 +80,15 @@ frontend/
 
   ```js
   bypassAuthGuards:
-    import.meta.env.DEV &&
     useStaticData &&
     import.meta.env.VITE_BYPASS_GUARDS === 'true',
   ```
 
-  Every page then opens with a test account (`isTestUser` in `authSlice.js`), and signing in with email replaces it. It only works with sample data on a dev server, so it can never activate in production builds. To re-enable real auth, set `VITE_BYPASS_GUARDS=false` or remove the line and restart Vite.
+  Every page then opens with a test account (`isTestUser` in `authSlice.js`), and signing in with email replaces it. It works in any build that uses sample data, so testers can open the Netlify site. `VITE_USE_STATIC_DATA=false` always turns it off. To re-enable real auth, set `VITE_BYPASS_GUARDS=false` or remove the line and restart Vite.
 
 * **Sign-in (Privy):** Set `VITE_PRIVY_APP_ID` (or `PRIVY_APP_ID`) and Privy turns on. The preview accounts on the login page are then hidden. Without an app ID the app uses preview accounts. Sign-in is by email code only, with no external wallets. `PrivySession.jsx` reuses the member's existing Privy wallet and creates one only if there is none.
 * **Privy app secret:** Backend only. Never give it a `VITE_` prefix: those values are public. The build stops if it finds one.
+* **Netlify:** `.env` is not in git, so the public settings for the test site are in `netlify.toml`. `frontend/public/_headers` holds the security headers: a new outside service must be added to `connect-src` there, or it is blocked on the live site only. Inline scripts are blocked too.
 * **Skeleton delay:** `previewDelayMs` in `src/config/constants.js` holds loading states for 700 ms while sample data is on. Set it to `0` to remove the delay. It is already `0` with live data.
 
 ---
@@ -167,6 +167,6 @@ grep -rnE "railExpanded|toggleRailExpanded|rail-width|Collapse" src/layouts/ src
 ## 6. Agent Workflow Expectations
 
 * Make minimal, targeted edits that preserve existing routes, Redux slice contracts, and naming conventions.
-* Do not remove route guards (`RequireAuth`, `RequireCompletedProfile`, `RequireSupport`); gate dev-only bypasses behind `APP_CONFIG.bypassAuthGuards`.
+* Do not remove route guards (`RequireAuth`, `RequireCompletedProfile`, `RequireSupport`); gate test-only bypasses behind `APP_CONFIG.bypassAuthGuards`.
 * When modifying UI layout or colors, check mobile breakpoints (`<= 768px`, `<= 560px`, and `360px` width).
 * Run `npm run build` after structural changes to confirm there are no broken imports or build errors.

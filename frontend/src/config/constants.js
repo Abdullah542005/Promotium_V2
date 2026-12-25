@@ -22,8 +22,9 @@ export const APP_CONFIG = {
   inactivityTimeoutMs: 24 * 60 * 60 * 1000, // 24h session expiry
   maxProofFileBytes: 5 * 1024 * 1024, // 5 MB
   allowedProofMimeTypes: ['image/png', 'image/jpeg', 'image/webp'],
-  // Opens every page with a test account. Only with sample data on a dev server, never in a production build.
-  bypassAuthGuards: import.meta.env.DEV && useStaticData && import.meta.env.VITE_BYPASS_GUARDS === 'true',
+  // Opens every page with a test account, including on a public test site.
+  // Only with sample data: connecting the backend (VITE_USE_STATIC_DATA=false) always brings sign-in back.
+  bypassAuthGuards: useStaticData && import.meta.env.VITE_BYPASS_GUARDS === 'true',
 };
 
 export const ROUTES = {

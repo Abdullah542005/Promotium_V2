@@ -1,4 +1,4 @@
-const THEME_KEY = 'promotium.theme'; // also read by the inline script in index.html
+const THEME_KEY = 'promotium.theme'; // also read by public/theme-init.js
 
 export const THEME_OPTIONS = [
   { id: 'light', label: 'Light' },
