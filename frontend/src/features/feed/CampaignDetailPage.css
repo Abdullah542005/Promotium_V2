@@ -1,0 +1,143 @@
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.detail-main > * {
+  padding: var(--space-6);
+}
+
+.detail-main > * + * {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.detail-main .page-title {
+  margin-top: var(--space-2);
+}
+
+.detail-advertiser a:hover strong {
+  color: var(--accent-text);
+}
+
+.detail-lead {
+  margin-top: var(--space-2);
+  max-width: 65ch;
+  font-size: var(--text-base);
+}
+
+.detail-advertiser {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.detail-advertiser p {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  line-height: 1.35;
+}
+
+.detail-advertiser strong {
+  font-weight: 500;
+  color: var(--text-display);
+}
+
+.detail-advertiser svg {
+  color: var(--accent-primary);
+}
+
+.detail-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 68ch;
+  margin-top: var(--space-3);
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+
+.detail-steps li::marker {
+  color: var(--text-muted);
+}
+
+.detail-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.detail-specs dt {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.detail-specs dd {
+  font-weight: 500;
+  color: var(--text-display);
+}
+
+.detail-aside {
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--gutter));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detail-reward {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--accent-text);
+}
+
+.detail-slots {
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+}
+
+.detail-checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.detail-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.detail-checks svg {
+  margin-top: 0.15rem;
+  color: var(--status-danger);
+}
+
+.detail-checks li[data-passed='true'] svg {
+  color: var(--status-success);
+}
+
+@media (max-width: 960px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .detail-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-main > * {
+    padding: var(--space-4);
+  }
+}

@@ -1,0 +1,161 @@
+/*
+ * Promotium design tokens, shared by the landing page and the app.
+ * Brand: deep indigo, red-orange, lavender and pale yellow.
+ * The theme is set on <html data-theme> by src/utils/theme.js.
+ */
+:root {
+  /* Brand constants: the same in both themes */
+  --brand-indigo: #23003f;
+  --brand-orange: #f94500;
+  --brand-lavender: #bcacce;
+  --brand-yellow: #fffdb4;
+
+  /* Surfaces */
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #faf9fc;
+  --bg-input: #ffffff;
+  --bg-hover: #f6f3fa;
+  --bg-active: #ece6f4;
+  --bg-overlay: rgba(35, 0, 63, 0.55);
+
+  /* Left rail */
+  --nav-bg: #ffffff;
+  --nav-text: #5b5168;
+  --nav-active-bg: #23003f;
+
+  /* Dark feature bands */
+  --band-bg: #23003f;
+  --band-text: #fffdb4;
+  --band-muted: #cbbddb;
+
+  /* Borders */
+  --border-subtle: #eae6f0;
+  --border-default: #d9d2e3;
+  --border-strong: #a79cb5;
+
+  /* Text */
+  --text-display: #23003f;
+  --text-primary: #2d2338;
+  --text-secondary: #5b5168;
+  --text-muted: #6f6580;
+  --text-on-accent: #ffffff;
+
+  /* Accent: a step deeper than the brand orange so white labels stay readable */
+  --accent-primary: #d63a00;
+  --accent-primary-hover: #b83200;
+  --accent-primary-soft: #ffeee6;
+  --accent-primary-border: #ffc3a8;
+  --accent-text: #b93200;
+
+  /* Status */
+  --status-success: #0b6b41;
+  --status-success-bg: #dff5e9;
+  --status-success-border: #a9dfc3;
+  --status-warning: #7a4a00;
+  --status-warning-bg: #fff3c9;
+  --status-warning-border: #efd57d;
+  --status-danger: #b01f38;
+  --status-danger-bg: #fde8ec;
+  --status-danger-border: #f3bdc7;
+
+  --star: #e5a00d;
+
+  /* Typography */
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-menu: 0 10px 28px -8px rgba(35, 0, 63, 0.28);
+  --shadow-modal: 0 28px 70px -16px rgba(35, 0, 63, 0.5);
+  --shadow-lift: 0 14px 28px -20px rgba(35, 0, 63, 0.45);
+
+  /* Layout */
+  --rail-width: 72px;
+  --rail-width-expanded: 220px;
+  --right-rail-width: clamp(300px, 22vw, 360px);
+  --topbar-height: 60px;
+  --mobile-nav-height: 60px;
+  --content-max: 1840px;
+  --gutter: 1.25rem;
+
+  /* Motion: state feedback only */
+  --dur-fast: 140ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layers */
+  --z-sticky: 20;
+  --z-nav: 40;
+  --z-menu: 50;
+  --z-modal: 80;
+  --z-toast: 100;
+}
+
+:root[data-theme='dark'] {
+  --bg-canvas: #130022;
+  --bg-surface: #220a38;
+  --bg-subtle: #2a1043;
+  --bg-input: #1a052d;
+  --bg-hover: #321650;
+  --bg-active: #42215f;
+  --bg-overlay: rgba(8, 0, 16, 0.72);
+
+  --nav-bg: #1b062d;
+  --nav-text: #cbbddb;
+  --nav-active-bg: #46246a;
+
+  --band-bg: #2e0a50;
+
+  --border-subtle: #381a55;
+  --border-default: #533272;
+  --border-strong: #7f5da0;
+
+  --text-display: #fffde0;
+  --text-primary: #eee4f7;
+  --text-secondary: #cbbddb;
+  --text-muted: #ab98c0;
+
+  --accent-primary-soft: #4a1a1c;
+  --accent-primary-border: #8f3a1c;
+  --accent-text: #ff9b72;
+
+  --star: #ffc94d;
+
+  --status-success: #7fe0ae;
+  --status-success-bg: #0f3b34;
+  --status-success-border: #1f6350;
+  --status-warning: #ffdc7a;
+  --status-warning-bg: #43300f;
+  --status-warning-border: #6e5320;
+  --status-danger: #ff9dac;
+  --status-danger-bg: #4d1230;
+  --status-danger-border: #7c2747;
+
+  --shadow-menu: 0 10px 28px -6px rgba(0, 0, 0, 0.6);
+  --shadow-modal: 0 28px 70px -12px rgba(0, 0, 0, 0.75);
+  --shadow-lift: 0 16px 28px -16px rgba(0, 0, 0, 0.8);
+}

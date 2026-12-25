@@ -1,0 +1,140 @@
+.feed-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 132px;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--band-bg);
+  color: var(--band-muted);
+}
+
+.feed-hero > div {
+  position: relative;
+  max-width: 34rem;
+}
+
+.feed-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--band-text);
+}
+
+.feed-hero p {
+  margin-top: var(--space-2);
+}
+
+.feed-hero > svg {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  margin-top: -130px;
+  color: var(--brand-orange);
+}
+
+/* Platform filter. Scrolls sideways on phones. */
+.feed-platforms {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+}
+
+.feed-platforms button {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.feed-platforms button:hover {
+  background: var(--bg-hover);
+  color: var(--text-display);
+}
+
+.feed-platforms button[aria-checked='true'] {
+  border-color: var(--nav-active-bg);
+  background: var(--nav-active-bg);
+  color: #fff;
+}
+
+.feed-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.feed-bar .tabs {
+  border-bottom: 0;
+}
+
+.feed-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.feed-filters .input {
+  width: auto;
+  min-width: 140px;
+}
+
+.feed-count {
+  color: var(--text-secondary);
+}
+
+.feed-grid[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+/* Keeps the text clear of the star on tablets. On phones the star is dimmed instead. */
+@media (max-width: 1000px) {
+  .feed-hero > div {
+    max-width: 55%;
+  }
+}
+
+@media (max-width: 600px) {
+  .feed-hero > div {
+    max-width: none;
+  }
+
+  .feed-hero {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .feed-hero > svg {
+    right: -90px;
+    opacity: 0.45;
+  }
+
+  .feed-filters {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .feed-count {
+    width: 100%;
+  }
+
+  .feed-filters .input {
+    flex: 1;
+    min-width: 0;
+  }
+}

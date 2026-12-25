@@ -1,0 +1,74 @@
+.my-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.my-sides a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
+
+.my-sides a:hover {
+  background: var(--bg-hover);
+}
+
+.my-sides a.active {
+  border-color: var(--nav-active-bg);
+  background: var(--nav-active-bg);
+  color: var(--band-muted);
+}
+
+.my-sides a > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-sides strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text-display);
+}
+
+.my-sides a.active strong,
+.my-sides a.active .my-sides-count {
+  color: #fff;
+}
+
+.my-sides a.active > svg {
+  color: var(--brand-orange);
+}
+
+.my-sides-count {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-display);
+}
+
+@media (max-width: 600px) {
+  .my-sides {
+    gap: var(--space-2);
+  }
+
+  .my-sides a {
+    padding: var(--space-3);
+  }
+
+  .my-sides a > svg,
+  .my-sides small {
+    display: none;
+  }
+
+  .my-sides strong {
+    font-size: var(--text-base);
+  }
+}

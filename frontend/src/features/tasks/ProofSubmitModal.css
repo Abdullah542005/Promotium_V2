@@ -1,0 +1,38 @@
+.proof-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+  cursor: pointer;
+}
+
+.proof-drop:hover,
+.proof-drop[data-dragging='true'],
+input:focus-visible + .proof-drop {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.proof-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.proof-file img {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.proof-file .truncate {
+  flex: 1;
+}

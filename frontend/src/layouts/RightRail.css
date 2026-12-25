@@ -1,0 +1,63 @@
+.right-rail {
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--gutter));
+  max-height: calc(100dvh - var(--topbar-height) - 2 * var(--gutter));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.right-rail > * {
+  flex-shrink: 0;
+}
+
+.rail-fiat {
+  margin-left: 0.5rem;
+}
+
+.rail-address {
+  padding-top: var(--space-3);
+  color: var(--text-secondary);
+}
+
+.right-rail .wallet-actions {
+  margin-top: var(--space-3);
+}
+
+.rail-steps {
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.rail-steps li {
+  position: relative;
+  padding-left: 1.75rem;
+  counter-increment: step;
+}
+
+.rail-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.rail-steps strong {
+  font-weight: 500;
+  color: var(--text-display);
+}
+
+.rail-steps p {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1160px) {
+  .right-rail {
+    display: none;
+  }
+}

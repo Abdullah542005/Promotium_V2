@@ -1,0 +1,134 @@
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-4);
+}
+
+.campaign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.campaign:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.campaign-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.campaign-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Sits above the title link that covers the card */
+.campaign-brand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-display);
+}
+
+.campaign-brand:hover {
+  color: var(--accent-text);
+}
+
+.campaign-brand svg {
+  color: var(--brand-orange);
+}
+
+.campaign h2 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.campaign h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.campaign-desc {
+  display: -webkit-box;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.campaign-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem var(--space-3);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.campaign-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.campaign-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding: 0.6rem var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-hover);
+}
+
+.campaign-reward {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.campaign-slots {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.campaign-slots .progress {
+  width: 96px;
+  height: 4px;
+}
+
+.campaign .muted,
+.campaign .fiat,
+.campaign .badge {
+  font-size: 0.6875rem;
+}

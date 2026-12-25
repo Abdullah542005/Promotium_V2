@@ -1,0 +1,54 @@
+.account {
+  position: relative;
+}
+
+.account-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+.account-btn:hover,
+.account-btn[aria-expanded='true'] {
+  background: var(--bg-hover);
+}
+
+.account-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: var(--z-menu);
+  width: 256px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-menu);
+}
+
+.account-menu > * {
+  padding: var(--space-3) var(--space-4);
+}
+
+.account-menu > * + * {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.account-menu > .menu-links {
+  padding: var(--space-2);
+}
+
+.account-menu-wallet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* The bottom navigation takes over on small screens */
+@media (max-width: 768px) {
+  .account {
+    display: none;
+  }
+}

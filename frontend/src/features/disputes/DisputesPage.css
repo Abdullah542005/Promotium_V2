@@ -1,0 +1,120 @@
+.dispute-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.dispute-list {
+  overflow: hidden;
+}
+
+.dispute-list li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dispute-list button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--space-4);
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.dispute-list button:hover {
+  background: var(--bg-subtle);
+}
+
+.dispute-list button[aria-current='true'] {
+  background: var(--accent-primary-soft);
+}
+
+.dispute-list button:focus-visible {
+  outline-offset: -2px;
+}
+
+.dispute-list strong {
+  font-weight: 500;
+  color: var(--text-display);
+}
+
+.dispute-detail > * {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-6);
+}
+
+.dispute-detail > * + * {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dispute-detail h2 {
+  font-size: var(--text-xl);
+}
+
+.dispute-detail h3 {
+  font-size: var(--text-sm);
+}
+
+.dispute-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.dispute-facts dt {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.dispute-facts dd {
+  font-weight: 500;
+  color: var(--text-display);
+  overflow-wrap: anywhere;
+}
+
+.dispute-pre {
+  white-space: pre-line;
+}
+
+.dispute-proof {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  color: var(--text-secondary);
+}
+
+.dispute-proof > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.dispute-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dispute-chat dt {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .dispute-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dispute-detail > * {
+    padding: var(--space-4);
+  }
+}

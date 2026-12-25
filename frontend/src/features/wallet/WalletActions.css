@@ -1,0 +1,42 @@
+.wallet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.deposit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.deposit-qr {
+  width: min(220px, 100%);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.deposit-qr svg,
+.deposit-qr .skeleton {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.deposit .mono {
+  overflow-wrap: anywhere;
+}
+
+.withdraw-amount {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.withdraw-amount .input {
+  flex: 1;
+  min-width: 0;
+}
